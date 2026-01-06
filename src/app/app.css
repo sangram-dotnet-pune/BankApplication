@@ -1,0 +1,38 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 30px;
+  background-color: #1e293b; /* dark blue */
+  color: white;
+}
+
+/* Brand */
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Links */
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* Active route */
+.active {
+  border-bottom: 2px solid #38bdf8;
+  color: white;
+}
+
+/* Page content */
+.content {
+  padding: 30px;
+}

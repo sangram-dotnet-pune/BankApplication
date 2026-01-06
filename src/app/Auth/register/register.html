@@ -1,0 +1,55 @@
+<div class="register-container">
+  <form
+    [formGroup]="registerForm"
+    (ngSubmit)="onSubmit()"
+    class="register-card"
+  >
+    <h2> Create Account</h2>
+
+    <div class="form-group">
+      <label>Name</label>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Enter your name"
+      />
+      <small *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+        Name is required
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+      />
+      <small *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+        Valid email is required
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Create password"
+      />
+      <small *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+        Password is required
+      </small>
+    </div>
+
+    <button type="submit" [disabled]="registerForm.invalid">
+      Register
+    </button>
+
+    @if (isRegistered()) {
+      <p class="success"> Registration successful! You can now log in.</p>
+    } @else {
+      <p class="info">Fill the form to create your account.</p>
+    }
+  </form>
+</div>
